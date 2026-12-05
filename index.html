@@ -28,6 +28,11 @@
 .startcard h1{margin:0;color:var(--cyan);font-size:30px;letter-spacing:3px}.startcard p{color:#c0d0df;font-size:12px;line-height:2}
 #play{border:0;border-radius:14px;padding:14px 34px;background:linear-gradient(90deg,#0aa8c8,#2867d7);color:white;font-size:15px;font-weight:bold}
 @media(min-width:700px){.control{width:72px;height:72px}.control.gas{width:78px;height:88px}.mapbox{width:132px;height:132px}}
+
+#garageOpen{position:absolute;top:calc(126px + env(safe-area-inset-top,0px));right:12px;pointer-events:auto;border:1px solid #43ddff88;border-radius:12px;padding:9px 13px;background:#071a2be8;color:#dffaff;font:bold 11px Tahoma}
+#garage{position:fixed;inset:0;z-index:10;display:none;pointer-events:auto;background:linear-gradient(180deg,#06101acc,#06101a55 42%,#06101aeF);color:white}
+.g-head{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}.g-title{font-size:21px;font-weight:bold;letter-spacing:2px;color:#4be1ff}.g-sub{font-size:10px;color:#b6c8d8;margin-top:5px}.g-close{border:1px solid #ffffff55;background:#101e2c;color:white;border-radius:12px;padding:10px 14px;font-size:12px}
+.g-panel{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:48vh;overflow:auto;background:#071525ee;border:1px solid #ffffff26;border-radius:22px;padding:14px;backdrop-filter:blur(14px)}.g-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.g-label{font-size:12px;color:#d8e8f2;font-weight:bold}.g-value{font-size:10px;color:#7f9bb0}.g-colors{display:flex;gap:10px;margin:12px 0 15px;flex-wrap:wrap}.g-color{width:34px;height:34px;border:2px solid #ffffff66;border-radius:50%;padding:0}.g-color.selected{outline:2px solid #49e5ff;outline-offset:3px}.g-upgrades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.g-up{border:1px solid #ffffff22;border-radius:13px;background:#102438;padding:10px 6px;color:white;text-align:center;font:11px Tahoma}.g-up strong{display:block;color:#49dfff;font-size:12px;margin-bottom:5px}.g-stats{display:flex;gap:7px;margin-top:12px}.g-stat{flex:1;background:#102235;border-radius:10px;padding:8px;text-align:center}.g-stat b{display:block;color:#4be1ff;font-size:15px}.g-stat small{font-size:9px;color:#9db1c2}.g-note{font-size:9px;color:#8fa7ba;margin-top:10px;line-height:1.8}@media(min-width:700px){.g-panel{left:auto;width:380px;max-height:75vh;right:20px;bottom:20px}.g-head{left:22px;right:22px}.g-title{font-size:26px}}
 </style>
 </head>
 <body>
@@ -39,13 +44,13 @@
   <div class="mapbox"><canvas id="minimap" width="200" height="200"></canvas></div>
  </div>
  <div class="hint" id="hint">برای حرکت، دکمه گاز را نگه دار</div>
- <div class="location" id="location">مرکز شهر • نقشه آزاد</div>
+ <div class="location" id="location">مرکز شهر • نقشه آزاد</div><button id="garageOpen">🚗 ورود به گاراژ</button>
  <div class="controls">
   <div class="steer"><button class="control" id="left" aria-label="چپ">◀</button><button class="control" id="right" aria-label="راست">▶</button></div>
   <div class="pedals"><button class="control brake" id="brake">ترمز</button><button class="control gas" id="gas">گاز</button></div>
  </div>
 </div>
-<div id="start"><div class="startcard"><h1>V-RACER</h1><p>شهر آزاد شماره ۱<br>خیابان‌های متصل، چهارراه‌ها، پارک، پمپ‌بنزین و محله‌های شهری<br>نقشه اختصاصی نسخه آزمایشی</p><button id="play">ورود به شهر</button></div></div>
+<div id="garage"><div class="g-head"><div><div class="g-title">V-RACER GARAGE</div><div class="g-sub">گاراژ اختصاصی • شخصی‌سازی خودرو</div></div><button class="g-close" id="garageClose">بازگشت به شهر ✕</button></div><div class="g-panel"><div class="g-row"><span class="g-label">رنگ بدنه</span><span class="g-value" id="paintName">آبی نئونی</span></div><div class="g-colors"><button class="g-color selected" data-color="#08a9cf" data-name="آبی نئونی" style="background:#08a9cf"></button><button class="g-color" data-color="#e53945" data-name="قرمز مسابقه‌ای" style="background:#e53945"></button><button class="g-color" data-color="#f0f2f5" data-name="سفید یخی" style="background:#f0f2f5"></button><button class="g-color" data-color="#171c29" data-name="مشکی متالیک" style="background:#171c29"></button><button class="g-color" data-color="#35a66b" data-name="سبز اسپرت" style="background:#35a66b"></button><button class="g-color" data-color="#e5a52e" data-name="طلایی" style="background:#e5a52e"></button></div><div class="g-row"><span class="g-label">ارتقای خودرو</span><span class="g-value">سطح <b id="upgradeLevel">۱</b></span></div><div class="g-upgrades"><button class="g-up" id="engineUp"><strong>⚡ موتور</strong>افزایش شتاب</button><button class="g-up" id="turboUp"><strong>♨ توربو</strong>سرعت بیشتر</button><button class="g-up" id="handlingUp"><strong>✥ هندلینگ</strong>فرمان بهتر</button></div><div class="g-stats"><div class="g-stat"><b id="statSpeed">۱۲۶</b><small>حداکثر سرعت</small></div><div class="g-stat"><b id="statAccel">۱</b><small>شتاب</small></div><div class="g-stat"><b id="statHandling">۱</b><small>هندلینگ</small></div></div><div class="g-note">تغییر رنگ و ارتقاها در همین نسخه آزمایشی اعمال می‌شوند. فعلاً خرید و ذخیره دائمی قطعات فعال نیست.</div></div></div><div id="start"><div class="startcard"><h1>V-RACER</h1><p>شهر آزاد شماره ۱<br>خیابان‌های متصل، چهارراه‌ها، پارک، پمپ‌بنزین و محله‌های شهری<br>نقشه اختصاصی نسخه آزمایشی</p><button id="play">ورود به شهر</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -205,7 +210,7 @@ const wind=new THREE.Mesh(new THREE.BoxGeometry(1.48,.48,.06),M.glass);wind.posi
 for(const x of [-1.05,1.05])for(const z of [-1.35,1.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,18),tire);w.rotation.z=Math.PI/2;w.position.set(x,.43,z);w.castShadow=true;car.add(w);const r=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.27,16),rim);r.rotation.z=Math.PI/2;r.position.copy(w.position);car.add(r)}
 for(const x of [-.72,.72]){const light=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.06),mat(0xe9f8ff,.2));light.position.set(x,.82,-2.14);car.add(light)}
 car.position.set(0,0,42);
-let speed=0,steer=0,started=false,heading=0;
+let speed=0,steer=0,started=false,heading=0;let maxSpeed=35,acceleration=15,handling=1,upgradeLevel=1,garageMode=false;
 const keys={left:false,right:false,gas:false,brake:false};
 function bind(id,key){const el=document.getElementById(id);const on=e=>{e.preventDefault();keys[key]=true;el.classList.add('active')},off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('active')};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,off))}
 bind('left','left');bind('right','right');bind('gas','gas');bind('brake','brake');
@@ -218,9 +223,9 @@ function drawMini(){ctx.clearRect(0,0,200,200);ctx.fillStyle='#324a3c';ctx.fillR
 let last=performance.now();
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
 if(started){
- if(keys.gas)speed=Math.min(35,speed+15*dt);else speed=Math.max(0,speed-3.8*dt);
+ if(keys.gas)speed=Math.min(maxSpeed,speed+acceleration*dt);else speed=Math.max(0,speed-3.8*dt);
  if(keys.brake)speed=Math.max(-8,speed-25*dt);
- const turn=(keys.right?1:0)-(keys.left?1:0);steer=THREE.MathUtils.damp(steer,turn,7,dt);
+ const turn=(keys.right?1:0)-(keys.left?1:0);steer=THREE.MathUtils.damp(steer,turn,7+handling*1.3,dt);
  if(Math.abs(speed)>.3)heading-=steer*dt*(.65+Math.abs(speed)*.018)*Math.sign(speed);
  car.position.x-=Math.sin(heading)*speed*dt;car.position.z-=Math.cos(heading)*speed*dt;
  car.rotation.y=heading;
@@ -228,9 +233,11 @@ if(started){
  document.querySelector('#speed').textContent=String(Math.round(Math.abs(speed)*3.6)).padStart(3,'0');
  const dist=Math.hypot(car.position.x,car.position.z);document.querySelector('#location').textContent=dist<42?'مرکز شهر • بلوار اصلی':(car.position.x>45&&car.position.z<0?'محله شرقی':'شهر آزاد • رانندگی');
 }
-const behind=new THREE.Vector3(Math.sin(heading)*8,5.5,Math.cos(heading)*8);
+const behind=new THREE.Vector3(Math.sin(heading)*(garageMode?6:8),garageMode?3.7:5.5,Math.cos(heading)*(garageMode?6:8));if(garageMode){car.rotation.y+=dt*.22;}
 const targetCam=car.position.clone().add(behind);camera.position.lerp(targetCam,1-Math.exp(-4*dt));const look=car.position.clone().add(new THREE.Vector3(-Math.sin(heading)*5,1.2,-Math.cos(heading)*5));camera.lookAt(look);
 drawMini();renderer.render(scene,camera)}
+
+const garage=document.querySelector('#garage'),controls=document.querySelector('.controls'),garageBtn=document.querySelector('#garageOpen');function openGarage(){garageMode=true;garage.style.display='block';controls.style.display='none';garageBtn.style.display='none';keys.gas=keys.brake=keys.left=keys.right=false;speed=0;started=false;document.querySelector('#hint').style.display='none';}function closeGarage(){garageMode=false;garage.style.display='none';controls.style.display='flex';garageBtn.style.display='block';document.querySelector('#hint').style.display='block';document.querySelector('#hint').textContent='به رانندگی در شهر ادامه بده';started=true;}garageBtn.addEventListener('click',openGarage);document.querySelector('#garageClose').addEventListener('click',closeGarage);document.querySelectorAll('.g-color').forEach(btn=>btn.addEventListener('click',()=>{body.color.set(btn.dataset.color);document.querySelector('#paintName').textContent=btn.dataset.name;document.querySelectorAll('.g-color').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}));function updateGarageStats(){document.querySelector('#upgradeLevel').textContent=String(upgradeLevel);document.querySelector('#statSpeed').textContent=Math.round(maxSpeed*3.6);document.querySelector('#statAccel').textContent=acceleration/15;document.querySelector('#statHandling').textContent=handling.toFixed(1);}function upgrade(kind){upgradeLevel++;if(kind==='engine')acceleration+=2.5;if(kind==='turbo')maxSpeed+=4;if(kind==='handling')handling+=.35;updateGarageStats();}document.querySelector('#engineUp').addEventListener('click',()=>upgrade('engine'));document.querySelector('#turboUp').addEventListener('click',()=>upgrade('turbo'));document.querySelector('#handlingUp').addEventListener('click',()=>upgrade('handling'));updateGarageStats();
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 </script>
