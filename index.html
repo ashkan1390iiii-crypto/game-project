@@ -129,6 +129,72 @@ for(const x of [-60,0,60])for(const z of [-60,0,60]){
 // City entrance signs and road-name markers.
 box(8,2.8,.35,mat(0x07536c),-2,2,-178,false);
 const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;const sg=signCanvas.getContext('2d');sg.fillStyle='#07536c';sg.fillRect(0,0,512,128);sg.fillStyle='#ffffff';sg.font='bold 54px Tahoma';sg.textAlign='center';sg.fillText('به شهر V-RACER خوش آمدید',256,82);const signTex=new THREE.CanvasTexture(signCanvas);const sign=new THREE.Mesh(new THREE.PlaneGeometry(7.8,1.9),new THREE.MeshBasicMaterial({map:signTex,side:THREE.DoubleSide}));sign.position.set(-2,3.2,-177.75);scene.add(sign);
+
+// V-RACER ISLAND MAP EXPANSION — landmark districts matching the approved top-down reference.
+{
+ // Deep ocean surrounds an irregular island.
+ const ocean=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),mat(0x075078,.38,.18));
+ ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.35;scene.add(ocean);
+ const islandShape=new THREE.Shape();
+ islandShape.moveTo(-185,-125);islandShape.quadraticCurveTo(-178,-185,-112,-188);
+ islandShape.lineTo(105,-188);islandShape.quadraticCurveTo(175,-182,188,-125);
+ islandShape.lineTo(188,92);islandShape.quadraticCurveTo(185,155,125,185);
+ islandShape.lineTo(-120,185);islandShape.quadraticCurveTo(-188,170,-190,105);
+ islandShape.lineTo(-190,-65);islandShape.quadraticCurveTo(-195,-105,-185,-125);
+ const island=new THREE.Mesh(new THREE.ShapeGeometry(islandShape),M.grass);
+ island.rotation.x=-Math.PI/2;island.position.y=-.16;island.receiveShadow=true;scene.add(island);
+ // Rocky coastline rim and sandy beaches.
+ const cliffMat=mat(0x68736c),sand=mat(0xd7c49a);
+ for(let a=0;a<64;a++){const t=a/64*Math.PI*2;const x=Math.cos(t)*184,z=Math.sin(t)*178;
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(4.2+(a%4),0),cliffMat);
+  rock.position.set(x,-.2,z);rock.scale.y=.45;scene.add(rock)}
+ const beach=new THREE.Mesh(new THREE.PlaneGeometry(48,17),sand);beach.rotation.x=-Math.PI/2;beach.position.set(-145,.015,-95);scene.add(beach);
+ for(let i=0;i<9;i++){const palm=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,3.8,7),M.trunk);trunk.position.y=1.9;palm.add(trunk);for(let j=0;j<5;j++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.35,3.5,5),M.leaf);leaf.position.y=3.5;leaf.rotation.z=Math.PI/2;leaf.rotation.y=j*Math.PI*2/5;palm.add(leaf)}palm.position.set(-164+i*4,0,-100+(i%3)*5);scene.add(palm)}
+ // Downtown skyline clustered around the central fountain.
+ for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*(22+(i%3)*5),z=Math.sin(a)*(22+(i%3)*5);makeBuilding(x,z,9+(i%2)*3,9+(i%3)*2,35+(i%4)*13,i%facades.length)}
+ const fountain=new THREE.Mesh(new THREE.CylinderGeometry(8,8,.5,32),mat(0x4a9ba8));fountain.position.set(0,.12,0);scene.add(fountain);
+ const water=new THREE.Mesh(new THREE.CylinderGeometry(5.8,5.8,.18,32),mat(0x27b8d0,.25,.25));water.position.set(0,.45,0);scene.add(water);
+ // Airport and runway in the north-east.
+ const runwayMat=mat(0x343b43),runway=new THREE.Mesh(new THREE.PlaneGeometry(34,112),runwayMat);runway.rotation.x=-Math.PI/2;runway.position.set(130,-.005,-130);scene.add(runway);
+ for(let z=-181;z<-78;z+=12)box(.35,.035,5,M.white,130,.025,z,false);
+ for(const x of [113,147])box(.25,.035,112,M.white,x,.025,-130,false);
+ const terminal=box(46,7,22,mat(0xc4c9c8),130,3.5,-75,false);
+ const terminalGlass=box(39,3.5,.25,M.glass,130,4,-63.8,false);
+ // Hangar and parked aircraft silhouettes.
+ box(28,8,18,mat(0x9aa4a5),160,4,-164,false);
+ const planeBody=box(2,2,23,mat(0xe6e9e8),104,3,-145,false);
+ box(22,.45,5,mat(0xe6e9e8),104,3,-145,false);
+ // Harbor, piers, marina and moored boats on the western coast.
+ const harborWater=new THREE.Mesh(new THREE.PlaneGeometry(43,52),mat(0x126b91,.3,.25));harborWater.rotation.x=-Math.PI/2;harborWater.position.set(-157,-.03,4);scene.add(harborWater);
+ for(let z=-17;z<=21;z+=18){box(4,.5,28,mat(0x8b8c83),-132,.05,z,false);for(let x=-166;x<=-146;x+=10){const boat=box(3,.8,7,mat(0xe5e7e4),x,.35,z,false);boat.rotation.y=.12}}
+ // Football stadium in the south-west with red seating and green pitch.
+ const stadium=new THREE.Mesh(new THREE.CylinderGeometry(26,28,5,32),mat(0x8b3436));stadium.position.set(-135,2.4,126);scene.add(stadium);
+ const pitch=new THREE.Mesh(new THREE.PlaneGeometry(30,18),mat(0x34864b));pitch.rotation.x=-Math.PI/2;pitch.position.set(-135,5.05,126);scene.add(pitch);
+ for(const x of [-150,-120])box(.12,.04,18,M.white,x,5.08,126,false);
+ box(30,.04,.12,M.white,-135,5.08,117,false);box(30,.04,.12,M.white,-135,5.08,135,false);
+ // Large landscaped park and lake to the south of downtown.
+ const parkBase=new THREE.Mesh(new THREE.PlaneGeometry(74,48),mat(0x4d9155));parkBase.rotation.x=-Math.PI/2;parkBase.position.set(0,-.025,112);scene.add(parkBase);
+ const lake=new THREE.Mesh(new THREE.CircleGeometry(15,40),mat(0x2797b0,.3,.15));lake.rotation.x=-Math.PI/2;lake.position.set(0,.04,112);scene.add(lake);
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2;makeTree(Math.cos(a)*29,112+Math.sin(a)*18,.8+(i%3)*.12)}
+ // Industrial freight district with containers and warehouses.
+ for(let i=0;i<5;i++){box(18,8,13,mat(0x879092),105+i*17,4,145,false)}
+ const containerMats=[mat(0xb54d3d),mat(0x2d7291),mat(0xc28c39),mat(0x477c62)];
+ for(let i=0;i<4;i++)for(let j=0;j<3;j++)box(9,3.2,4.5,containerMats[(i+j)%4],105+i*13,1.7,164+j*6,false);
+ // Residential quarter: low houses, gardens and local streets to the east.
+ for(let x=82;x<174;x+=17)for(let z=-35;z<47;z+=18){
+  const house=box(10,5.2,10,facades[(x+z+500)%facades.length],x,2.6,z,false);
+  box(10.5,.8,10.5,mat(0x8a6250),x,5.55,z,false);
+  makeTree(x+6,z+5,.55);
+ }
+ // Mountain ridge and a winding scenic road along the south-east edge.
+ for(let i=0;i<18;i++){const x=130+i*3.2,z=72+Math.sin(i*.48)*34;const hill=new THREE.Mesh(new THREE.ConeGeometry(13+(i%4)*2,24+(i%5)*5,7),mat(0x52685b));hill.position.set(x,9,z);hill.castShadow=true;scene.add(hill)}
+ const curvePts=[];for(let i=0;i<=80;i++){const t=i/80;curvePts.push(new THREE.Vector3(135+43*Math.sin(t*Math.PI*2),.02,65+t*112))}
+ const scenic=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts),120,4.2,8,false),M.asphalt);scene.add(scenic);
+ // Bridge to the mainland at the south-west approach.
+ box(76,1.1,12,mat(0x737e85),-150,.2,188,false);
+ for(const x of [-180,-120])for(const z of [182,194]){const pier=new THREE.Mesh(new THREE.BoxGeometry(1,8,1),mat(0x89949a));pier.position.set(x,3.8,z);scene.add(pier)}
+}
+
 // Original sports sedan.
 const car=new THREE.Group();scene.add(car);
 const body=mat(0x08a9cf,.28,.58),dark=mat(0x122c3d,.22,.35),tire=mat(0x11151b,.9),rim=mat(0xaebbc2,.3,.75);
