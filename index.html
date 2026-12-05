@@ -57,7 +57,7 @@ const road=new THREE.Mesh(new THREE.PlaneGeometry(18,500),mat(0x252b34,.95));roa
 const lineMat=mat(0xe8e5c9);for(let z=-240;z<250;z+=14){const dash=new THREE.Mesh(new THREE.PlaneGeometry(.22,7),lineMat);dash.rotation.x=-Math.PI/2;dash.position.set(0,.025,z);scene.add(dash)}
 for(const x of [-9.2,9.2]){const curb=new THREE.Mesh(new THREE.BoxGeometry(.35,.22,500),mat(0xd1d5d8));curb.position.set(x,.08,0);scene.add(curb)}
 const buildingMats=[0x9aabb5,0xb6a18e,0x697f91,0xc0b9a9,0x7e9298].map(c=>mat(c));
-for(let side of [-1,1])for(let i=0;i<48;i++){const h=8+Math.random()*22,w=5+Math.random()*6,d=6+Math.random()*9;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),buildingMats[i%buildingMats.length]);b.position.set(side*(15+Math.random()*9),h/2,-235+i*10);b.castShadow=true;b.receiveShadow=true;scene.add(b);const roof=new THREE.Mesh(new THREE.BoxGeometry(w*.7,.35,d*.7),mat(0x45515d));roof.position.set(b.position.x,h+.17,b.position.z);scene.add(roof)}
+for(let side of [-1,1])for(let i=0;i<48;i++){const h=8+Math.random()*22,w=5+Math.random()*6,d=6+Math.random()*9;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),buildingMats[i%buildingMats.length]);b.position.set(side*(15+Math.random()*9),h/2,-235+i*10);b.castShadow=true;b.receiveShadow=true;b.userData.moving=true;scene.add(b);const roof=new THREE.Mesh(new THREE.BoxGeometry(w*.7,.35,d*.7),mat(0x45515d));roof.position.set(b.position.x,h+.17,b.position.z);roof.userData.moving=true;scene.add(roof)}
 // A stylized original sports sedan model, built from simple geometry.
 const car=new THREE.Group();scene.add(car);
 const body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.62,4.25),mat(0x08a9cf,.28,.65));body.position.y=.72;body.castShadow=true;car.add(body);
@@ -80,8 +80,7 @@ let last=performance.now();
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
 if(started){if(keys.gas)speed=Math.min(48,speed+19*dt);else speed=Math.max(0,speed-5*dt);if(keys.brake)speed=Math.max(0,speed-34*dt);
 const turn=(keys.left?1:0)-(keys.right?1:0);steer=THREE.MathUtils.damp(steer,turn,.12,dt);car.position.x=THREE.MathUtils.clamp(car.position.x+steer*(1.4+speed*.045)*dt,-6.7,6.7);car.rotation.y=THREE.MathUtils.damp(car.rotation.y,-steer*.13,.18,dt);
-worldOffset+=speed*dt*.75;for(const obj of scene.children){if(obj.geometry&&obj.geometry.type==='PlaneGeometry'&&obj.position.z< -240)obj.position.z=250}
-for(const obj of scene.children){if(obj.userData.moving){obj.position.z+=speed*dt*.75;if(obj.position.z>18)obj.position.z-=480}}
+worldOffset+=speed*dt*.75;for(const obj of scene.children){if(obj.userData.moving){obj.position.z+=speed*dt*.75;if(obj.position.z>18)obj.position.z-=480}}
 // Move the road markings and city blocks toward the car to create forward motion.
 scene.children.forEach(o=>{if(o.userData.roadDash){o.position.z+=speed*dt*.75;if(o.position.z>18)o.position.z-=490}});
 document.querySelector('#speed').textContent=String(Math.round(speed*3.2)).padStart(3,'0');
