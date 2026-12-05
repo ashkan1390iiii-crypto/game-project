@@ -142,7 +142,7 @@ const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanva
  islandShape.lineTo(-120,185);islandShape.quadraticCurveTo(-188,170,-190,105);
  islandShape.lineTo(-190,-65);islandShape.quadraticCurveTo(-195,-105,-185,-125);
  const island=new THREE.Mesh(new THREE.ShapeGeometry(islandShape),M.grass);
- island.rotation.x=-Math.PI/2;island.position.y=-.16;island.receiveShadow=true;scene.add(island);
+ island.rotation.x=-Math.PI/2;island.position.y=-.16;island.receiveShadow=true;scene.add(island);ground.visible=false;
  // Rocky coastline rim and sandy beaches.
  const cliffMat=mat(0x68736c),sand=mat(0xd7c49a);
  for(let a=0;a<64;a++){const t=a/64*Math.PI*2;const x=Math.cos(t)*184,z=Math.sin(t)*178;
@@ -204,7 +204,7 @@ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.62,.72,1.8),dark);cabin.posit
 const wind=new THREE.Mesh(new THREE.BoxGeometry(1.48,.48,.06),M.glass);wind.position.set(0,1.42,-.7);wind.rotation.x=-.22;car.add(wind);
 for(const x of [-1.05,1.05])for(const z of [-1.35,1.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,18),tire);w.rotation.z=Math.PI/2;w.position.set(x,.43,z);w.castShadow=true;car.add(w);const r=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.27,16),rim);r.rotation.z=Math.PI/2;r.position.copy(w.position);car.add(r)}
 for(const x of [-.72,.72]){const light=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.06),mat(0xe9f8ff,.2));light.position.set(x,.82,-2.14);car.add(light)}
-car.position.set(0,0,126);
+car.position.set(0,0,42);
 let speed=0,steer=0,started=false,heading=0;
 const keys={left:false,right:false,gas:false,brake:false};
 function bind(id,key){const el=document.getElementById(id);const on=e=>{e.preventDefault();keys[key]=true;el.classList.add('active')},off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('active')};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,off))}
@@ -212,7 +212,7 @@ bind('left','left');bind('right','right');bind('gas','gas');bind('brake','brake'
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if(e.key==='ArrowUp'||e.key==='w')keys.gas=true;if(e.key==='ArrowDown'||e.key==='s')keys.brake=true});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false;if(e.key==='ArrowUp'||e.key==='w')keys.gas=false;if(e.key==='ArrowDown'||e.key==='s')keys.brake=false});
 document.querySelector('#play').addEventListener('click',()=>{started=true;document.querySelector('#start').style.display='none';document.querySelector('#hint').textContent='در شهر آزاد رانندگی کن'});
-camera.position.set(0,6,139);camera.lookAt(0,1,121);
+camera.position.set(0,6,55);camera.lookAt(0,1,37);
 const mini=document.querySelector('#minimap'),ctx=mini.getContext('2d');
 function drawMini(){ctx.clearRect(0,0,200,200);ctx.fillStyle='#324a3c';ctx.fillRect(0,0,200,200);ctx.strokeStyle='#aab3b0';ctx.lineWidth=7;for(const v of roads){const p=100+(v-car.position.x)*.34,q=100+(v-car.position.z)*.34;ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,200);ctx.stroke();ctx.beginPath();ctx.moveTo(0,q);ctx.lineTo(200,q);ctx.stroke()}ctx.fillStyle='#39ddff';ctx.beginPath();ctx.arc(100,100,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(100,100);ctx.lineTo(100-Math.sin(heading)*15,100-Math.cos(heading)*15);ctx.stroke()}
 let last=performance.now();
