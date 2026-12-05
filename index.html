@@ -155,7 +155,7 @@ if(started){
  if(keys.gas)speed=Math.min(35,speed+15*dt);else speed=Math.max(0,speed-3.8*dt);
  if(keys.brake)speed=Math.max(-8,speed-25*dt);
  const turn=(keys.right?1:0)-(keys.left?1:0);steer=THREE.MathUtils.damp(steer,turn,7,dt);
- if(Math.abs(speed)>.3)heading+=steer*dt*(.65+Math.abs(speed)*.018)*Math.sign(speed);
+ if(Math.abs(speed)>.3)heading-=steer*dt*(.65+Math.abs(speed)*.018)*Math.sign(speed);
  car.position.x-=Math.sin(heading)*speed*dt;car.position.z-=Math.cos(heading)*speed*dt;
  car.rotation.y=heading;
  car.position.x=THREE.MathUtils.clamp(car.position.x,-190,190);car.position.z=THREE.MathUtils.clamp(car.position.z,-190,190);
